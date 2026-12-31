@@ -40,8 +40,12 @@ npm run test:e2e   # plays a game across several browsers; needs Playwright with
 Add `?peer=host:port` to the address to use your own
 [PeerServer](https://github.com/peers/peerjs-server).
 
-Every push to `main` is published by `.github/workflows/site.yml`. This needs **Settings → Pages →
-Source** set to **GitHub Actions** once.
+Goals, requirements and decisions live in [`.rdd/`](.rdd/README.md), following
+[Requirements-Driven Development](https://github.com/smowheer/rdd-metamodel). `sh .rdd/check.sh` checks
+them (needs Rust), and `sh .rdd/check.sh --status` lists what still needs a person.
+
+Every push to `main` that passes the tests and this check is published by `.github/workflows/site.yml`.
+This needs **Settings → Pages → Source** set to **GitHub Actions** once.
 
 ## Licences
 

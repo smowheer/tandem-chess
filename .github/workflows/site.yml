@@ -30,9 +30,13 @@ jobs:
         with:
           path: dist
 
+  rdd:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/rdd.yml
+
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, rdd]
     runs-on: ubuntu-latest
     permissions:
       pages: write
