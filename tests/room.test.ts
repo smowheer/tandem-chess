@@ -24,6 +24,37 @@ describe('room', () => {
     expect(last('bob')).toEqual({ t: 'refused', reason: 'full' });
   });
 
+  it('gives everyone five minutes unless the host changes it', () => {
+    const { room, join } = setup(1);
+    join('host');
+    room.start();
+    expect(room.match).toMatchObject({ clocks: [300_000, 300_000, 300_000, 300_000], increment: 0 });
+  });
+
+  it('lets people change seats until the start, and bots play the empty ones', () => {
+    const { room, join } = setup(2);
+    join('host');
+    const ann = join('ann')!;
+    room.handle(ann, { t: 'seat', seat: 0 }); // taken by the host
+    expect(room.seats).toEqual([1, null, null, 2]);
+    room.handle(ann, { t: 'seat', seat: 1 });
+    expect(room.seats).toEqual([1, 2, null, null]);
+    room.start();
+    room.handle(ann, { t: 'seat', seat: 2 });
+    expect(room.seats).toEqual([1, 2, null, null]);
+    expect(([0, 1, 2, 3] as const).map((s) => room.isBot(s))).toEqual([false, false, true, true]);
+    expect(room.botTurns()).toEqual([{ seat: 2, ply: 0 }]);
+  });
+
+  it('lets the host set the bot strength until the start', () => {
+    const { room, join } = setup(1);
+    join('host');
+    room.configure({ ...room.settings, level: 'expert' });
+    room.start();
+    room.configure({ ...room.settings, level: 'easy' });
+    expect(room.settings.level).toBe('expert');
+  });
+
   it('never sends anybody else’s secret token', () => {
     const { join, last } = setup(2);
     join('host');

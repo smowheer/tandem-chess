@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkTime, clocksAt, newMatch, partnerOf, play, playOn, resign, seatAt, teamOf, type Seat } from '../src/game/match';
+import { parseFen } from '../src/game/rules';
 
 const start = () => newMatch({ minutes: 5, increment: 0 }, 0);
 
@@ -21,6 +22,16 @@ describe('match', () => {
     expect(play(m, 2, 'a2a3', 4)).toBe(true);
     expect(play(m, 3, 'P@e4', 5)).toBe(true);
     expect(m.boards[1].position.hands.b.p).toBe(0);
+  });
+
+  it('hands a pawn that reaches the far side to the opponent’s teammate', () => {
+    const m = start();
+    m.boards[0].position = parseFen('4k3/P7/8/8/8/8/8/4K3[] w - - 0 1');
+    expect(play(m, 0, 'a7a8', 1)).toBe(true);
+    // Black on board A counts as the capturer, so white on board B gets the white pawn.
+    expect(m.boards[1].position.hands.w.p).toBe(1);
+    expect(m.boards[1].position.hands.b.p).toBe(0);
+    expect(m.boards[0].position.hands.w.p + m.boards[0].position.hands.b.p).toBe(0);
   });
 
   it('rejects moves out of turn, illegal moves and moves before the start', () => {
@@ -53,6 +64,13 @@ describe('match', () => {
     moves.forEach(([seat, move], i) => expect(play(m, seat, move, i + 1)).toBe(true));
     expect(m.result).toEqual({ winner: 0, reason: 'checkmate', seat: 1 });
     expect(play(m, 2, 'e2e4', 9)).toBe(false);
+  });
+
+  it('ends the match on a checkmate by a placed piece', () => {
+    const m = start();
+    m.boards[0].position = parseFen('7k/8/5K2/8/8/8/8/8[Q] w - - 0 1');
+    expect(play(m, 0, 'Q@g7', 1)).toBe(true);
+    expect(m.result).toEqual({ winner: 0, reason: 'checkmate', seat: 1 });
   });
 
   it('lets a player in a blockable check wait for a piece, on the clock', () => {
