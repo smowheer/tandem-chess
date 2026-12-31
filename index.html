@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tandem chess</title>
+    <meta name="description" content="Four-player chess in teams of two. Captured pieces go to your teammate." />
+    <meta name="theme-color" content="#e6ece4" />
+    <link rel="icon" href="./icon.svg" />
+    <script>
+      // The bot engine needs threads, which need headers GitHub Pages cannot send. A service
+      // worker adds them, after one reload. Only the host runs bots, so people who open a join
+      // link are spared the reload.
+      window.coi = {
+        quiet: true,
+        shouldRegister: () => !location.hash.startsWith('#j='),
+        doReload: () => {
+          if (sessionStorage.getItem('coi-reloaded')) return;
+          sessionStorage.setItem('coi-reloaded', 'yes');
+          location.reload();
+        },
+      };
+    </script>
+    <script src="./coi-serviceworker.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Tandem chess needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
