@@ -6,7 +6,7 @@ play when fewer than four people are there.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Success criteria
 

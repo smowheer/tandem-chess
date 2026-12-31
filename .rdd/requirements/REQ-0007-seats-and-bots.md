@@ -6,7 +6,7 @@ crazyhouse.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
@@ -34,4 +34,4 @@ Proposed
 - AC-2: Test `lets people change seats until the start, and bots play the empty ones` in [room tests](../../tests/room.test.ts)
 - AC-3: Test `lets the host set the bot strength until the start` in [room tests](../../tests/room.test.ts)
 - AC-4: Test `Fairy-Stockfish plays whole matches with legal moves only, and finds a mate by a drop` in [engine tests](../../tests/engine.test.ts)
-- AC-5: Unverified: known failure. On about 1 in 10 simulated first visits the built-in bot played instead. Pull request 2 contains a fix.
+- AC-5: Test `One person against and with three expert bots` in [browser test](../../tests/e2e.mjs)

@@ -5,7 +5,7 @@ resign and the other confirms.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
@@ -18,7 +18,7 @@ Proposed
 
 ## Assumptions
 
-- AC-2 is Claude's suggestion. Smowheer was told about it and did not object.
+- AC-2 was Claude's suggestion, and Smowheer approved it.
 - The teammate can also decline, which withdraws the offer, and a bot never
   offers to resign. Claude added both.
 

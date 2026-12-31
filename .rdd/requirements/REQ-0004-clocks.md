@@ -5,7 +5,7 @@ decides positions in which a player waits for a piece.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
@@ -20,8 +20,8 @@ Proposed
 ## Assumptions
 
 - The host may choose another time (3, 5, or 10 minutes, or 5 minutes plus 3
-  seconds per move). Claude suggested that the time is adjustable and chose these
-  options; Smowheer did not comment on it.
+  seconds per move). Claude suggested this, and Smowheer
+  approved it.
 
 ## Verification
 

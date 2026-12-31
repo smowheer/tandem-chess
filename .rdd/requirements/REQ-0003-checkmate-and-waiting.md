@@ -6,7 +6,7 @@ while their clock runs. Nothing ends in a draw; otherwise the clocks decide.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
