@@ -1,4 +1,3 @@
 node_modules
 dist
 public/engine
-public/coi-serviceworker.js
