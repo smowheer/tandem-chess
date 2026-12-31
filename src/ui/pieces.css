@@ -1,0 +1,13 @@
+/* Piece set by Colin M.L. Burnett ("cburnett"), from Wikimedia Commons, used under the BSD licence. */
+.piece.wp { background-image: url('./pieces/wp.svg'); }
+.piece.wb { background-image: url('./pieces/wb.svg'); }
+.piece.wn { background-image: url('./pieces/wn.svg'); }
+.piece.wr { background-image: url('./pieces/wr.svg'); }
+.piece.wq { background-image: url('./pieces/wq.svg'); }
+.piece.wk { background-image: url('./pieces/wk.svg'); }
+.piece.bp { background-image: url('./pieces/bp.svg'); }
+.piece.bb { background-image: url('./pieces/bb.svg'); }
+.piece.bn { background-image: url('./pieces/bn.svg'); }
+.piece.br { background-image: url('./pieces/br.svg'); }
+.piece.bq { background-image: url('./pieces/bq.svg'); }
+.piece.bk { background-image: url('./pieces/bk.svg'); }
