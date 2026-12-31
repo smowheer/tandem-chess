@@ -8,20 +8,26 @@
     <meta name="theme-color" content="#e6ece4" />
     <link rel="icon" href="./icon.svg" />
     <script>
-      // The bot engine needs threads, which need headers GitHub Pages cannot send. A service
-      // worker adds them, after one reload. Only the host runs bots, so people who open a join
-      // link are spared the reload.
-      window.coi = {
-        quiet: true,
-        shouldRegister: () => !location.hash.startsWith('#j='),
-        doReload: () => {
-          if (sessionStorage.getItem('coi-reloaded')) return;
-          sessionStorage.setItem('coi-reloaded', 'yes');
-          location.reload();
-        },
-      };
+      // The bot engine needs threads, which need headers that GitHub Pages cannot send. A service
+      // worker adds them from the next load on, so a first visit reloads once the worker is ready.
+      // Only the host runs bots, so people who open a join link are spared the reload.
+      (() => {
+        const KEY = 'isolation-reloads';
+        if (window.crossOriginIsolated) return sessionStorage.removeItem(KEY);
+        if (!navigator.serviceWorker || location.hash.startsWith('#j=')) return;
+        navigator.serviceWorker
+          .register('./isolation-worker.js')
+          .then(() => navigator.serviceWorker.ready)
+          .then(() => {
+            // A browser that cannot do this at all must not reload forever.
+            const reloads = Number(sessionStorage.getItem(KEY));
+            if (reloads >= 2) return;
+            sessionStorage.setItem(KEY, String(reloads + 1));
+            location.reload();
+          })
+          .catch((error) => console.warn('The threaded engine is not available:', error));
+      })();
     </script>
-    <script src="./coi-serviceworker.js"></script>
   </head>
   <body>
     <div id="app"></div>
